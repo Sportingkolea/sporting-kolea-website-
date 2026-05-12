@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النادي الرياضي الهاوي سبورتينغ القليعة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a5f3f 0%, #c41e3a 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-section img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            padding: 5px;
+        }
+
+        .club-name {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('hero.png');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .hero-content p {
+            font-size: 24px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #1a5f3f;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #1a5f3f, #c41e3a);
+            border-radius: 2px;
+        }
+
+        .sports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .sport-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .sport-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .sport-card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1a5f3f, #c41e3a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .sport-card-content {
+            padding: 20px;
+        }
+
+        .sport-card-content h3 {
+            color: #1a5f3f;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .sport-card-content p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .about-section {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: #1a5f3f;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .registration-section {
+            background: linear-gradient(135deg, #1a5f3f 0%, #c41e3a 100%);
+            color: white;
+        }
+
+        .registration-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .registration-info h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .registration-info p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .registration-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1a5f3f;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1a5f3f;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #1a5f3f, #c41e3a);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            color: #1a5f3f;
+            margin-bottom: 15px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 8px;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #1a5f3f;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            .about-content,
+            .registration-container {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .sports-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .success-message {
+            display: none;
+            background: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="logo_official.png" alt="شعار النادي سبورتينغ القليعة">
+                <div class="club-name">سبورتينغ القليعة</div>
+            </div>
+            <nav>
+                <a href="#home">الرئيسية</a>
+                <a href="#sports">التخصصات</a>
+                <a href="#about">عن النادي</a>
+                <a href="#registration">التسجيل</a>
+                <a href="#contact">اتصل بنا</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>النادي الرياضي الهاوي سبورتينغ القليعة</h1>
+            <p>بناء الأبطال، تطوير المواهب، تحقيق الأحلام</p>
+        </div>
+    </section>
+
+    <!-- Sports Section -->
+    <section id="sports">
+        <div class="container">
+            <h2 class="section-title">تخصصاتنا الرياضية</h2>
+            <div class="sports-grid">
+                <div class="sport-card">
+                    <div class="sport-card-image">⚽</div>
+                    <div class="sport-card-content">
+                        <h3>كرة القدم</h3>
+                        <p>تطوير مهارات كرة القدم تحت إشراف مدربين متخصصين. نركز على التقنية والتكتيك واللياقة البدنية.</p>
+                    </div>
+                </div>
+
+                <div class="sport-card">
+                    <div class="sport-card-image">🏊</div>
+                    <div class="sport-card-content">
+                        <h3>السباحة</h3>
+                        <p>برامج تدريبية شاملة للسباحة من المستويات الأساسية إلى المتقدمة. تطوير تقنيات السباحة المختلفة.</p>
+                    </div>
+                </div>
+
+                <div class="sport-card">
+                    <div class="sport-card-image">🏃</div>
+                    <div class="sport-card-content">
+                        <h3>ألعاب القوى</h3>
+                        <p>تدريبات متخصصة في الجري والقفز والرمي. تطوير السرعة والقوة والتحمل البدني.</p>
+                    </div>
+                </div>
+
+                <div class="sport-card">
+                    <div class="sport-card-image">🥋</div>
+                    <div class="sport-card-content">
+                        <h3>الكاراتيه</h3>
+                        <p>تعليم فن الكاراتيه التقليدي مع التركيز على الانضباط والاحترام والتطور الشخصي.</p>
+                    </div>
+                </div>
+
+                <div class="sport-card">
+                    <div class="sport-card-image">🤼</div>
+                    <div class="sport-card-content">
+                        <h3>الجيدو</h3>
+                        <p>تدريبات متقدمة في فن الجيدو. تطوير التوازن والقوة والتقنيات الدفاعية.</p>
+                    </div>
+                </div>
+
+                <div class="sport-card">
+                    <div class="sport-card-image">🥊</div>
+                    <div class="sport-card-content">
+                        <h3>كينغ بوكسينغ</h3>
+                        <p>تدريبات مكثفة في فن الملاكمة التايلاندية. تطوير السرعة والقوة والمرونة.</p>
+                    </div>
+                </div>
+
+                <div class="sport-card">
+                    <div class="sport-card-image">♟️</div>
+                    <div class="sport-card-content">
+                        <h3>الشطرنج</h3>
+                        <p>تطوير المهارات الاستراتيجية والتفكير التحليلي. برامج تدريبية للمبتدئين والمتقدمين.</p>
+                    </div>
+                </div>
+
+                <div class="sport-card">
+                    <div class="sport-card-image">🎯</div>
+                    <div class="sport-card-content">
+                        <h3>الكرة الحديدية</h3>
+                        <p>لعبة تقليدية تتطلب مهارة ودقة. تطوير التركيز والتوازن والتنسيق بين اليد والعين.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">عن النادي</h2>
+            <div class="about-section">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>رؤيتنا</h3>
+                        <p>نسعى إلى أن نكون النادي الرياضي الأول في منطقة القليعة، حيث نوفر بيئة تدريبية متميزة تساهم في تطوير المواهب الرياضية وتحقيق أحلام الرياضيين.</p>
+                        
+                        <h3 style="margin-top: 20px;">رسالتنا</h3>
+                        <p>توفير برامج تدريبية عالية الجودة في مختلف التخصصات الرياضية، بإشراف مدربين متخصصين وذوي خبرة، مع التركيز على القيم الأخلاقية والانضباط والتطور الشخصي.</p>
+
+                        <h3 style="margin-top: 20px;">قيمنا</h3>
+                        <p>الاحترام والانضباط والتميز والعمل الجماعي والنزاهة. نؤمن بأن الرياضة تساهم في بناء شخصية قوية وصحية.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="hero.png" alt="صورة النادي">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="registration">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">استمارة التسجيل</h2>
+            <div class="registration-container">
+                <div class="registration-info">
+                    <h3>انضم إلى عائلتنا الرياضية</h3>
+                    <p>نرحب بجميع الراغبين في الانضمام إلى النادي الرياضي الهاوي سبورتينغ القليعة. سواء كنت مبتدئاً أو لديك خبرة سابقة، لدينا برامج تناسب جميع المستويات.</p>
+                    <p><strong>مميزات الانضمام:</strong></p>
+                    <p>✓ تدريب من مدربين متخصصين</p>
+                    <p>✓ منشآت رياضية حديثة</p>
+                    <p>✓ برامج تدريبية منظمة</p>
+                    <p>✓ مشاركة في المسابقات والبطولات</p>
+                    <p>✓ بيئة صحية وآمنة</p>
+                </div>
+
+                <div class="registration-form">
+                    <div class="success-message" id="successMessage">تم تسجيلك بنجاح! شكراً لانضمامك إلى عائلتنا الرياضية.</div>
+                    <form id="registrationForm">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="age">العمر *</label>
+                            <input type="number" id="age" name="age" min="5" max="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sport">اختر التخصص الرياضي *</label>
+                            <select id="sport" name="sport" required>
+                                <option value="">-- اختر --</option>
+                                <option value="football">كرة القدم</option>
+                                <option value="swimming">السباحة</option>
+                                <option value="athletics">ألعاب القوى</option>
+                                <option value="karate">الكاراتيه</option>
+                                <option value="judo">الجيدو</option>
+                                <option value="kickboxing">كينغ بوكسينغ</option>
+                                <option value="chess">الشطرنج</option>
+                                <option value="boules">الكرة الحديدية</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="level">المستوى الرياضي *</label>
+                            <select id="level" name="level" required>
+                                <option value="">-- اختر --</option>
+                                <option value="beginner">مبتدئ</option>
+                                <option value="intermediate">متوسط</option>
+                                <option value="advanced">متقدم</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">رسالة إضافية</label>
+                            <textarea id="message" name="message" placeholder="أخبرنا عن نفسك..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn">تسجيل الآن</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">اتصل بنا</h2>
+            <div class="sports-grid">
+                <div class="sport-card">
+                    <div class="sport-card-content">
+                        <h3>📍 العنوان</h3>
+                        <p>القليعة، ولاية تيبازة، الجزائر</p>
+                    </div>
+                </div>
+
+                <div class="sport-card">
+                    <div class="sport-card-content">
+                        <h3>📞 الهاتف</h3>
+                        <p>+213 (0) 123 456 789</p>
+                    </div>
+                </div>
+
+                <div class="sport-card">
+                    <div class="sport-card-content">
+                        <h3>✉️ البريد الإلكتروني</h3>
+                        <p>info@sportingkolea.dz</p>
+                    </div>
+                </div>
+
+                <div class="sport-card">
+                    <div class="sport-card-content">
+                        <h3>🕐 ساعات العمل</h3>
+                        <p>السبت - الخميس: 8:00 - 20:00<br>الجمعة: 14:00 - 20:00</p>
+                    </div>
+                </div>
+
+                <div class="sport-card">
+                    <div class="sport-card-content">
+                        <h3>📱 وسائل التواصل</h3>
+                        <p>Facebook | Instagram | WhatsApp</p>
+                    </div>
+                </div>
+
+                <div class="sport-card">
+                    <div class="sport-card-content">
+                        <h3>👥 المدير</h3>
+                        <p>للاستفسارات والاقتراحات</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>عن النادي</h4>
+                <p>النادي الرياضي الهاوي سبورتينغ القليعة متخصص في تطوير المواهب الرياضية وتوفير بيئة تدريبية متميزة.</p>
+            </div>
+            <div class="footer-section">
+                <h4>التخصصات</h4>
+                <a href="#sports">كرة القدم</a>
+                <a href="#sports">السباحة</a>
+                <a href="#sports">ألعاب القوى</a>
+                <a href="#sports">الرياضات القتالية</a>
+                <a href="#sports">الشطرنج</a>
+                <a href="#sports">الكرة الحديدية</a>
+            </div>
+            <div class="footer-section">
+                <h4>روابط سريعة</h4>
+                <a href="#registration">التسجيل</a>
+                <a href="#about">عن النادي</a>
+                <a href="#contact">اتصل بنا</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 النادي الرياضي الهاوي سبورتينغ القليعة. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                age: document.getElementById('age').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                sport: document.getElementById('sport').value,
+                level: document.getElementById('level').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Save to localStorage
+            let registrations = JSON.parse(localStorage.getItem('registrations')) || [];
+            registrations.push(formData);
+            localStorage.setItem('registrations', JSON.stringify(registrations));
+
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+
+            // Reset form
+            this.reset();
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+
+            // Log to console for verification
+            console.log('تم التسجيل بنجاح:', formData);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.2)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>

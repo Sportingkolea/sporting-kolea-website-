@@ -1,0 +1,33 @@
+# Netlify Configuration File
+# تكوين نشر الموقع على Netlify
+
+[build]
+  # لا نحتاج إلى بناء (الموقع ثابت)
+  command = ""
+  publish = "."
+
+# إعادة التوجيه للصفحة الرئيسية
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# رؤوس الأمان
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# تحسين الأداء
+[[headers]]
+  for = "*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
